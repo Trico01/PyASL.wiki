@@ -84,14 +84,20 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 ## JSON parameters
 | Name | Description | Defaults |
 |----------|----------|----------|
-| Manufacturer | Row 1, Col 2 | Required |
-| ManufacturersModelName | Row 2, Col 2 | Required |
-| MagneticFieldStrength | Row 3, Col 2 | Required |
-| RepetitionTime | Row 4, Col 2 | Required |
-| EchoTime | Row 5, Col 2 | Required |
-| FlipAngle | Row 6, Col 2 | Required |
-| FlipAngle | Row 6, Col 2 | Required |
-| FlipAngle | Row 6, Col 2 | Required |
-| FlipAngle | Row 6, Col 2 | Required |
-| FlipAngle | Row 6, Col 2 | Required |
-| FlipAngle | Row 6, Col 2 | Required |
+| Manufacturer | Manufacturer | Required |
+| ManufacturersModelName | Manufacturers model name | Required |
+| MagneticFieldStrength | Magnetic field strength | Required |
+| RepetitionTime | Repetition time (s) | Required |
+| EchoTime | Echo time (s) | Required |
+| FlipAngle | Flip angle (degree) | Required |
+| ArterialSpinLabelingType | `PCASL` or `PASL` | Required |
+| PostLabelingDelay | A value (s) for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding PLDs for control/label pairs and 0 for M0 scan | Required |
+| LabelingDuration | Labeling duration (s) | Required |
+| M0Type | `Separate` means there is a separate M0 file in the `perf` folder; `Included` means that the M0 scan is included in the ASL image file; `Estimate` means there is no M0 scan | Required |
+| MRAcquisitionType | `2D` or `3D` | Required |
+| SliceDuration | For multi-slice 2D acquisition, the time interval between excitations of adjacent slices (s) | Optional, required when `MRAcquisitionType`=`2D`|
+| BackgroundSuppression | `True` or `False` | Required |
+| BackgroundSuppressionNumberPulses | Background suppression number of pulses | Optional, required when `BackgroundSuppression`=`True` |
+| BackgroundSuppressionPulseTime | Vector containing timing (s) of the background suppression pulses | Optional, required when `BackgroundSuppression`=`True` |
+| LabelControl | `True` for label-control pair in ASL image, `False` for control-label pair in ASL image | Required |
+| SingleDelay | `True` for single-delay data, `False` for multi-delay data | Required |
