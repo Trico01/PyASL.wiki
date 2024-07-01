@@ -111,3 +111,15 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 | BackgroundSuppressionEfficiency | Inversion efficiency | Optional, required when `BackgroundSuppression`=`True` |
 | LabelControl | `True` for label-control pair in ASL image, `False` for control-label pair in ASL image | Required |
 | SingleDelay | `True` for single-delay data, `False` for multi-delay data | Required |
+
+
+
+# asl_process
+
+After loading the dataset, simply run this code to process the ASL images:
+
+```python
+asl_pipeline(root, t1_tissue, t1_blood, labl_eff, part_coef)
+```
+
+This function employs ASL-MRICloud, which can calculate CBF (and ATT) maps from single- or multi-delay, pCASL or PASL data. All processed images are stored in `derivatives` folder under `root`.
