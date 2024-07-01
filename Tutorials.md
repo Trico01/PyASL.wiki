@@ -1,5 +1,8 @@
 # data_import
 The primary function of the `data_import` module is to convert input Analyze or NIFTI data to the ASL-BIDS format. It also generates a `data_description.json` file, which stores the necessary information for further processing.
+
+
+
 ## How to run the data_import module
 ### Prerequisites
 First, we need a dataset structured as follows:
@@ -32,12 +35,12 @@ Then, we need a JSON file to include some parameters:
     "Manufacturer": "Siemens",
     "ManufacturersModelName": "Prisma",
     "MagneticFieldStrength": 3.0,
-    "RepetitionTime": 4.38,
-    "EchoTime": 0.0204,
+    "RepetitionTime": 4380,
+    "EchoTime": 20.4,
     "FlipAngle": 90,
-    "ArterialSpinLabelingType": "PCASL",
-    "PostLabelingDelay": 2.0,
-    "LabelingDuration": 1.8,
+    "ArterialSpinLabelingType": "pCASL",
+    "PostLabelingDelay": 2000,
+    "LabelingDuration": 1800,
     "M0Type": "Separate",
     "MRAcquisitionType": "3D",
     "BackgroundSuppression": false,
@@ -81,23 +84,30 @@ If you already have a ASL-BIDS dataset and do not wish to convert it again, you 
 ```python
 load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 ```
+
+
 ## JSON parameters
+
 | Name | Description | Defaults |
 |----------|----------|----------|
 | Manufacturer | Manufacturer | Required |
 | ManufacturersModelName | Manufacturers model name | Required |
 | MagneticFieldStrength | Magnetic field strength | Required |
-| RepetitionTime | Repetition time (s) | Required |
-| EchoTime | Echo time (s) | Required |
+| RepetitionTime | Repetition time (ms) | Required |
+| EchoTime | Echo time (ms) | Required |
 | FlipAngle | Flip angle (degree) | Required |
-| ArterialSpinLabelingType | `PCASL` or `PASL` | Required |
-| PostLabelingDelay | A value (s) for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding PLDs for control/label pairs and 0 for M0 scan | Required |
-| LabelingDuration | Labeling duration (s) | Required |
+| ArterialSpinLabelingType | `pCASL` or `PASL` | Required |
+| PostLabelingDelay | A value (ms) for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding PLDs for control/label pairs and 0 for M0 scan | Optional, required when `ArterialSpinLabelingType`=`pCASL` |
+| LabelingDuration | Labeling duration (ms) | Optional, required when `ArterialSpinLabelingType`=`pCASL` |
+| TI | Inversion time (ms). A value for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding TIs for control/label pairs and 0 for M0 scan | Optional, required when `ArterialSpinLabelingType`=`PASL` |
+| TI1 | Inverstion time 1 (ms) | Optional, required when `ArterialSpinLabelingType`=`PASL` |
+| Looklocker | Flip angle of looklocker acquisition (degree) | Optional, required when using mutli-delay PASL |
 | M0Type | `Separate` means there is a separate M0 file in the `perf` folder; `Included` means that the M0 scan is included in the ASL image file; `Estimate` means there is no M0 scan | Required |
 | MRAcquisitionType | `2D` or `3D` | Required |
-| SliceDuration | For multi-slice 2D acquisition, the time interval between excitations of adjacent slices (s) | Optional, required when `MRAcquisitionType`=`2D`|
+| SliceDuration | For multi-slice 2D acquisition, the time interval between excitations of adjacent slices (ms) | Optional, required when `MRAcquisitionType`=`2D`|
 | BackgroundSuppression | `True` or `False` | Required |
 | BackgroundSuppressionNumberPulses | Background suppression number of pulses | Optional, required when `BackgroundSuppression`=`True` |
-| BackgroundSuppressionPulseTime | Vector containing timing (s) of the background suppression pulses | Optional, required when `BackgroundSuppression`=`True` |
+| BackgroundSuppressionPulseTime | Vector containing timing (ms) of the background suppression pulses | Optional, required when `BackgroundSuppression`=`True` |
+| BackgroundSuppressionEfficiency | Inversion efficiency | Optional, required when `BackgroundSuppression`=`True` |
 | LabelControl | `True` for label-control pair in ASL image, `False` for control-label pair in ASL image | Required |
 | SingleDelay | `True` for single-delay data, `False` for multi-delay data | Required |
