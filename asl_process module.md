@@ -25,7 +25,7 @@ Creates a `derivatives` directory under `root` and store all generated files, su
 Reads the data description file from the specified root directory. This function ensures that the necessary data description is available for further processing steps.
 
 ```python
-data_descrip = read_data_description(root)
+read_data_description(root)
 ```
 
 **Parameters:**
@@ -66,7 +66,7 @@ Creates the `derivatives` folder under `root`, with the same subject, session, a
 Loads an MRI image using the specified file path. This function ensures that any NaN values in the image data are replaced with zeros.
 
 ```python
-V, data = load_img(P)
+load_img(P)
 ```
 
 **Parameters:**
@@ -257,9 +257,150 @@ asl_calculate_M0(data_descrip, t1_tissue)
 
 Saves the following files in the derivatives `perf` subdirectory:
 
-- `M0ave.nii`: The averaged M0 image.
-- `rM0ave.nii`: The coregistered M0 image.
 - `M0map.nii`: The final M0 map.
 - `brnmsk_dspl.nii`: The display brain mask.
 - `brnmsk_clcu.nii`: The calculated brain mask.
 
+
+
+## asl_calculate_CBF
+
+Calculates the Cerebral Blood Flow (CBF) map from ASL difference images, M0 maps, and brain masks. This function supports both pCASL and PASL acquisition types and saves the absolute and relative CBF maps.
+
+```python
+asl_calculate_CBF(data_descrip, t1_blood, labl_eff, part_coef)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing the data description, which includes information about the images and their paths.
+- `t1_blood` (float): T1 relaxation time of the blood.
+- `labl_eff` (float): Labeling efficiency.
+- `part_coef` (float): Partition coefficient.
+
+**Outputs:**
+
+Saves the following files in the derivatives `perf` subdirectory:
+
+- `r<asl_file>_aCBF_native.nii`: The absolute CBF map.
+- `r<asl_file>_rCBF_native.nii`: The relative CBF map.
+
+
+
+## asl_func_recover
+
+Computes the longitudinal magnetization recovery for ASL data using either the Look-Locker T1 recovery model or the multi-delay T1 recovery model.
+
+```python
+asl_func_recover(m0, t1, tp, flip_angle=None, m_init=None)
+```
+
+**Parameters:**
+
+- `m0` (float): Initial magnetization value.
+- `t1` (float): T1 relaxation time of the tissue.
+- `tp` (numpy.ndarray): Array of post-label delays (PLDs) or inversion times.
+- `flip_angle` (float, optional): Flip angle in degrees for the Look-Locker model.
+- `m_init` (float, optional): Initial magnetization for the Look-Locker model.
+
+**Returns:**
+
+- `mm` (numpy.ndarray): The recovered magnetization values at different times `tp`.
+
+
+
+## asl_multidelay_calculate_M0
+
+Calculates the M0 map for multi-delay ASL data, handling different M0 types and field of view sizes. This function creates M0 maps and brain masks and saves them in the appropriate directories.
+
+```python
+asl_multidelay_calculate_M0(data_descrip)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing the data description, which includes information about the images and their paths.
+
+**Outputs:**
+
+Saves the following files in the derivatives `perf` subdirectory:
+
+- `M0map.nii`: The final M0 map.
+- `brnmsk_dspl.nii`: The display brain mask.
+- `brnmsk_clcu.nii`: The calculated brain mask.
+
+
+
+## asl_func_gkm_pcasl_multidelay
+
+Calculates the generalized kinetic model for multi-delay pCASL data. This function computes the expected ASL signal for a given cerebral blood flow (CBF) and arterial transit time (ATT) across multiple post-labeling delays (PLDs).
+
+```python
+asl_func_gkm_pcasl_multidelay(cbf, att, casl_dur, plds, paras)
+```
+
+**Parameters:**
+
+- `cbf` (float): Cerebral blood flow in mL/100g/min.
+- `att` (float): Arterial transit time in seconds.
+- `casl_dur` (float): Duration of the CASL labeling in seconds.
+- `plds` (numpy.ndarray): Array of post-labeling delays in seconds.
+- `paras` (dict): Dictionary of parameters containing:
+  - `t1_blood` (float): T1 relaxation time of blood in seconds.
+  - `part_coef` (float): Partition coefficient.
+  - `labl_eff` (float): Labeling efficiency.
+
+**Returns:**
+
+- `mm` (numpy.ndarray): The ASL signal for the given CBF and ATT across the specified PLDs.
+
+
+
+## asl_func_gkm_pasl_looklocker
+
+Calculates the generalized kinetic model for PASL data using the Look-Locker acquisition method. This function computes the expected ASL signal for a given cerebral blood flow (CBF) and arterial transit time (ATT) across multiple inversion times (TIs).
+
+```python
+asl_func_gkm_pasl_looklocker(cbf, att, pasl_dur, tis, flip_angle, paras)
+```
+
+**Parameters:**
+
+- `cbf` (float): Cerebral blood flow in mL/100g/min.
+- `att` (float): Arterial transit time in seconds.
+- `pasl_dur` (float): Duration of the PASL labeling in seconds.
+- `tis` (numpy.ndarray): Array of inversion times in seconds.
+- `flip_angle` (float): Flip angle in degrees for the Look-Locker readout.
+- `paras` (dict): Dictionary of parameters containing:
+  - `t1_blood` (float): T1 relaxation time of blood in seconds.
+  - `part_coef` (float): Partition coefficient.
+  - `labl_eff` (float): Labeling efficiency.
+
+**Returns:**
+
+- `mm` (numpy.ndarray): The ASL signal for the given CBF and ATT across the specified TIs.
+
+
+
+## asl_multidelay_calculate_CBFATT
+
+Calculates the Cerebral Blood Flow (CBF) and Arterial Transit Time (ATT) maps from multi-delay ASL data. This function supports both pCASL and PASL acquisition types and saves the absolute CBF, relative CBF, and ATT maps.
+
+```python
+asl_multidelay_calculate_CBFATT(data_descrip, t1_blood, labl_eff, part_coef)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing the data description, which includes information about the images and their paths.
+- `t1_blood` (float): T1 relaxation time of the blood in milliseconds.
+- `labl_eff` (float): Labeling efficiency.
+- `part_coef` (float): Partition coefficient.
+
+**Outputs:**
+
+Saves the following files in the derivatives `perf` subdirectory:
+
+- `r<asl_file>_aCBF_native.nii`: The absolute CBF map.
+- `r<asl_file>_rCBF_native.nii`: The relative CBF map.
+- `r<asl_file>_ATT_native.nii`: The ATT map.
