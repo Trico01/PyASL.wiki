@@ -1,7 +1,3 @@
-# data_import
-
-
-
 ## load_data
 
 Reads and optionally converts dataset into ASL-BIDS format. It ensures data adherence to the BIDS format and handles conversion using user-defined parameters.
