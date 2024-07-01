@@ -19,7 +19,7 @@ The original dataset will be renamed as `rawdata_user` and the converted ASL-BID
 ## check_bids_format
 Verifies if a given root path follows the pre-required BIDS format. It checks the presence and structure of necessary directories and files within the dataset.
 ```python
-valid, error, img_type, has_structural = check_bids_format(root)
+check_bids_format(root)
 ```
 **Parameters:**
 
@@ -37,7 +37,7 @@ valid, error, img_type, has_structural = check_bids_format(root)
 ## read_params
 Reads and validates user-defined parameters from a JSON file. It ensures that all necessary parameters for ASL data processing are present and correctly formatted.
 ```python
-valid, error, params = read_params(params_json)
+read_params(params_json)
 ```
 **Parameters:**
 
@@ -54,7 +54,7 @@ valid, error, params = read_params(params_json)
 ## make_sidecar
 Generates JSON sidecar files for ASL and structural MRI data, as well as a TSV file containing aslcontext information. It processes user-defined parameters and organizes them into the appropriate formats for ASL-BIDS compliance.
 ```python
-asl_json_data, structural_json_data, tsv_data = make_sidecar(params, num_volumes)
+make_sidecar(params, num_volumes)
 ```
 **Parameters:**
 
@@ -72,7 +72,7 @@ asl_json_data, structural_json_data, tsv_data = make_sidecar(params, num_volumes
 ## convert2bids
 Converts MRI data from its original format into the ASL-BIDS format. It processes ASL and structural images, converting them to NIfTI format if necessary, and generates associated sidecar files.
 ```python
-valid, error = convert2bids(root, params, img_type, has_structural)
+convert2bids(root, params, img_type, has_structural)
 ```
 **Parameters:**
 
