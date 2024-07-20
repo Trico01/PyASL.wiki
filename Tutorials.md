@@ -114,12 +114,26 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 
 
 
-# asl_process
+# asl_mricloud
 
-After loading the dataset, simply run this code to process the ASL images:
+After loading the dataset, run this code to process the ASL images using ASL_MRICloud:
 
 ```python
-asl_pipeline(root, t1_tissue, t1_blood, labl_eff, part_coef)
+asl_mricloud_pipeline(root, flag_t1, t1_tissue, t1_blood, labl_eff, part_coef)
 ```
 
-This function employs ASL-MRICloud, which can calculate CBF (and ATT) maps from single- or multi-delay, pCASL or PASL data. All processed images are stored in `derivatives` folder under `root`.
+This function can calculate CBF (and ATT) maps from single- or multi-delay, pCASL or PASL data. If T1-MultiAtlas result is provided, it can coregister CBF (and ATT) maps to T1-anatomical image, and apply brain parcellation to calculate ROI CBF. All processed images are stored in `derivatives` folder under `root`. 
+
+To conduct T1 multi-atlas analysis, please go to [MRICloud](https://braingps.mricloud.org/) website and run Segmentation-T1MultiAtlas for all structural images. Then unzip the result folder, move corresponding folders (`output` for T1-MultiAtlas or `targetx` for T1-MultiAtlas Batch) to `derivatives/subject/session/anat`, which is generated in `data_import`.  
+
+
+
+# asltbx
+
+After loading the dataset, run this code to process the ASL images using ASL_tbx:
+
+```python
+asltbx_pipeline(root, smooth_fwhm)
+```
+
+This function can calculate CBF maps from single-delay pCASL, CASL, and PASL data.
