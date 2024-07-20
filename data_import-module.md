@@ -106,3 +106,44 @@ read_asl_bids(root, img_type, has_structural)
 **Outputs:**
 
 A `data_description.json` file under `root` to store some basic information about the dataset.
+
+
+
+## read_data_description
+
+Reads the data description file from the specified root directory. This function ensures that the necessary data description is available for further processing steps.
+
+```python
+read_data_description(root)
+```
+
+**Parameters:**
+
+- `root` (str): The root directory of the dataset.
+
+**Returns:**
+
+- `data_descrip` (dict): A dictionary containing the data description read from the `data_description.json` file.
+
+**Raises:**
+
+- `ValueError`: If the `data_description.json` file is not found in the specified root directory.
+- `ValueError`: If the `data_description.json` file cannot be decoded due to JSON formatting issues.
+
+
+
+## create_derivatives_folders
+
+Creates the derivatives folders for the ASL MRI dataset based on the provided data description.
+
+```python
+create_derivatives_folders(data_descrip)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing the data description, which includes information about the images and their paths.
+
+**Outputs:**
+
+Creates the `derivatives` folder under `root`, with the same subject, session, and modality subfolders as `rawdata`.
