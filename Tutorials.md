@@ -124,7 +124,16 @@ asl_mricloud_pipeline(root, flag_t1, t1_tissue, t1_blood, labl_eff, part_coef)
 
 This function can calculate CBF (and ATT) maps from single- or multi-delay, pCASL or PASL data. If T1-MultiAtlas result is provided, it can coregister CBF (and ATT) maps to T1-anatomical image, and apply brain parcellation to calculate ROI CBF. All processed images are stored in `derivatives` folder under `root`. 
 
-To conduct T1 multi-atlas analysis, please go to [MRICloud](https://braingps.mricloud.org/) website and run Segmentation-T1MultiAtlas for all structural images. Then unzip the result folder, move corresponding folders (`output` for T1-MultiAtlas or `targetx` for T1-MultiAtlas Batch) to `derivatives/subject/session/anat`, which is generated in `data_import`.  
+To conduct T1 multi-atlas analysis, please go to [MRICloud](https://braingps.mricloud.org/) website and run Segmentation-T1MultiAtlas for all structural images. Then unzip the result folder, move corresponding folders (`output` for T1-MultiAtlas or `targetx` for T1-MultiAtlas Batch) to `derivatives/subject/session/anat`, which is generated in `data_import`.
+
+The input parameters are as follows: 
+
+- `root` (str): The root directory of the dataset.
+- `flag_t1` (bool): Flag indicates whether to apply multi-atlas analysis.
+- `t1_tissue` (float): T1 relaxation time of the tissue.
+- `t1_blood` (float): T1 relaxation time of the blood.
+- `labl_eff` (float): Labeling efficiency.
+- `part_coef` (float): Partition coefficient.
 
 
 
@@ -133,7 +142,35 @@ To conduct T1 multi-atlas analysis, please go to [MRICloud](https://braingps.mri
 After loading the dataset, run this code to process the ASL images using ASL_tbx:
 
 ```python
-asltbx_pipeline(root, smooth_fwhm)
+asltbx_pipeline(
+    root,
+    smooth_fwhm,
+    QuantFlag,
+    M0wmcsf,
+    TE,
+    labeff,
+    MaskFlag,
+    MeanFlag,
+    BOLDFlag,
+    PerfFlag,
+    SubtractionType,
+    SubtrationOrder,
+    Timeshift,
+)
 ```
 
-This function can calculate CBF maps from single-delay pCASL, CASL, and PASL data.
+This function can calculate CBF maps from single-delay pCASL, CASL, and PASL data. The input parameters are as follows:
+
+- `root` (str): The root directory of the dataset.
+- `smooth_fwhm` (list of int, optional): The full-width half-maximum (FWHM) smoothing parameters for the smoothing step. Defaults to `[6, 6, 6]`.
+- `QuantFlag` (int, optional): Flag for quantification using a unique M0 value. 0 means using M0 map for quantification. 1 means using mean CSF M0 value. 2 means using mean WM M0 value. Defaults to `1`.
+- `M0wmcsf` (optional): Mean M0 value in WM or CSF. Must be provided when using unique M0 value for quantification. Defaults to `None`.
+- `TE` (optional): Echo time. Must be provided when using unique M0 value for quantification. Defaults to `None`.
+- `labeff` (optional): Label efficiency. If not provided, defaults to 0.95 (PASL), 0.68 (CASL), 0.82 (pCASL).
+- `MaskFlag` (bool, optional): Flag indicating whether perfusion images will be masked or not. Defaults to `True`.
+- `MeanFlag` (bool, optional): Flag to compute mean images. Defaults to `True`.
+- `BOLDFlag` (bool, optional): Flag to extract pseudo BOLD images. Defaults to `False`.
+- `PerfFlag` (bool, optional): Flag to save the perfusion difference images. Defaults to `False`.
+- `SubtractionType` (int, optional): Type of subtraction for perfusion calculation. 0: simple subtraction; 1: surround subtraction; 2: sinc subtractioin. Defaults to `0`.
+- `SubtrationOrder` (int, optional): Order of subtraction for perfusion calculation. 1: control-label; 0: label-control. Defaults to `1`.
+- `Timeshift` (float, optional): A value between 0 and 1 to shift the labeled image forward or backward; only valid for sinc interpolation. Defaults to `0.5`.
