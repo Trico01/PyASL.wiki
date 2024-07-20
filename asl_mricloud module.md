@@ -3,12 +3,13 @@
 Executes the complete ASL MRI processing pipeline, including data rescaling, motion correction, difference map calculation, M0 calculation, and CBF estimation. The pipeline handles both single delay and multidelay ASL data.
 
 ```python
-asl_pipeline(root, t1_tissue, t1_blood, labl_eff, part_coef)
+asl_pipeline(root, flag_t1, t1_tissue, t1_blood, labl_eff, part_coef)
 ```
 
 **Parameters:**
 
 - `root` (str): The root directory of the dataset.
+- `flag_t1` (bool): Flag indicates whether to apply multi-atlas analysis.
 - `t1_tissue` (float): T1 relaxation time of the tissue.
 - `t1_blood` (float): T1 relaxation time of the blood.
 - `labl_eff` (float): Labeling efficiency.
@@ -40,24 +41,6 @@ read_data_description(root)
 
 - `ValueError`: If the `data_description.json` file is not found in the specified root directory.
 - `ValueError`: If the `data_description.json` file cannot be decoded due to JSON formatting issues.
-
-
-
-## create_derivatives_folders
-
-Creates the derivatives folders for the ASL MRI dataset based on the provided data description.
-
-```python
-create_derivatives_folders(data_descrip)
-```
-
-**Parameters:**
-
-- `data_descrip` (dict): A dictionary containing the data description, which includes information about the images and their paths.
-
-**Outputs:**
-
-Creates the `derivatives` folder under `root`, with the same subject, session, and modality subfolders as `rawdata`.
 
 
 
@@ -404,3 +387,122 @@ Saves the following files in the derivatives `perf` subdirectory:
 - `r<asl_file>_aCBF_native.nii`: The absolute CBF map.
 - `r<asl_file>_rCBF_native.nii`: The relative CBF map.
 - `r<asl_file>_ATT_native.nii`: The ATT map.
+
+
+
+## read_mpr
+
+Read the T1 multi-atlas segmentation folder and update the data description dictionary.
+
+```python
+read_mpr(data_descrip: dict)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing information about images, including their paths and types.
+
+**Returns:**
+
+- `data_descrip` (dict): The updated dictionary with added keys `mpr_folder` and `mpr_name` for each image entry.
+
+**Raises:**
+
+- `ValueError`: If structural images required for multi-atlas analysis are missing.
+- `ValueError`: If the parcellation folder required for multi-atlas analysis is missing.
+
+
+
+## read_roi_lookup_table
+
+Reads `multilevel_lookup_table.txt` under T1 multi-atlas segmentation folder.
+
+```python
+read_roi_lookup_table(roi_lookup_file: str)
+```
+
+**Parameters:**
+
+- `roi_lookup_file` (str): The path to the ROI lookup table file.
+
+**Returns:**
+
+- `data` (list of list of str): A list containing the ROI lookup table data, where each sublist represents a line from the file, split into individual components.
+
+
+
+## asl_skullstrip
+
+Performs skull stripping on the provided anatomical image using a specified multi-atlas ROI lookup table.
+
+```python
+asl_skullstrip(path_mpr: str, name_mpr: str)
+```
+
+**Parameters:**
+
+- `path_mpr` (str): The directory path where the anatomical images and lookup table are located.
+- `name_mpr` (str): The base name of the anatomical image file (without the extension).
+
+**Returns:**
+
+- `mpr_brain_file` (str): The file path of the skull-stripped anatomical image saved as a NIfTI file.
+
+**Outputs:**
+
+Saves the skull-stripped anatomical image `<asl_file>_brain.nii` under `path_mpr`.
+
+
+
+## coreg_mpr
+
+Coregisters ASL images with the skull-stripped anatomical images.
+
+```python
+coreg_mpr(data_descrip: dict)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing information about the images, including their paths and types.
+
+**Outputs:**
+
+Updates the filenames of the coregistered ASL images in the derivatives `perf` directory, renaming them to include the `_mpr` suffix.
+
+
+
+## read_roi_lists_info
+
+Reads ROI statistics from a specified file and organizes the information into a structured format based on specified ROI types.
+
+```python
+read_roi_lists_info(roi_stats_file: str, roitypes: list)
+```
+
+**Parameters:**
+
+- `roi_stats_file` (str): The path to the ROI statistics file.
+- `roitypes` (list of str): A list of ROI types to look for in the statistics file.
+
+**Returns:**
+
+- `tmpinfo` (list of dict): A list of dictionaries, each containing the type of ROI, the count of corresponding entries, and a list of brain regions of that ROI type.
+
+
+
+## asl_t1roi_CBFaverage
+
+Computes and writes the average CBF for different ROI segments based on T1 anatomical images.
+
+```python
+asl_t1roi_CBFaverage(data_descrip: dict)
+```
+
+**Parameters:**
+
+- `data_descrip` (dict): A dictionary containing information about the images, including their paths and types.
+
+**Outputs:**
+
+Writes the CBF analysis results for each ROI segment to a text file in the derivatives `perf` directory. This includes the ROI index, ROI name, regional CBF, regional relative CBF, and number of voxels for each segments.
