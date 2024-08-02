@@ -185,8 +185,11 @@ This function is used to denoise the CBF maps using the [DLASL](https://doi.org/
 dlasl_pipeline(root, model_selection, pattern)
 ```
 
+To use this function, you must have CBF maps (3D or 4D, names matching the `pattern` string) and c1-c3 segmentation images (names containing `c1`, `c2`, or `c3`). They should be located in the perf and anat folders under `derivatives`. 
+
 The input parameters are as follows:
 
 - `root` (str): The root directory where the dataset is located.
 - `model_selection` (int, optional): Selector for the neural network model. `0` selects a model trained on young healthy adults' PCASL data, `1` selects a model fine-tuned on PASL data of normal controls and Alzheimer's disease groups. Default is `1`.
-- `pattern` (str, optional): Regular expression pattern to match the filenames of CBF images. Default is `.*_CBF\.(nii|nii\.gz)$`. CBF images should be located in the perfusion folders under `derivatives`.
+- `pattern` (str, optional): Regular expression pattern to match the filenames of CBF images. Default is `.*_CBF\.(nii|nii\.gz)$`.
+
