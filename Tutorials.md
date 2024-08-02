@@ -116,7 +116,7 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 
 # asl_mricloud
 
-After loading the dataset, run this code to process the ASL images using ASL_MRICloud:
+After loading the dataset, run this code to process the ASL images using [ASL_MRICloud](https://doi.org/10.1002/nbm.4051):
 
 ```python
 asl_mricloud_pipeline(root, flag_t1, t1_tissue, t1_blood, labl_eff, part_coef)
@@ -139,7 +139,7 @@ The input parameters are as follows:
 
 # asltbx
 
-After loading the dataset, run this code to process the ASL images using ASL_tbx:
+After loading the dataset, run this code to process the ASL images using [ASL_tbx](https://www.cfn.upenn.edu/zewang/ASLtbx.php):
 
 ```python
 asltbx_pipeline(
@@ -174,3 +174,19 @@ This function can calculate CBF maps from single-delay pCASL, CASL, and PASL dat
 - `SubtractionType` (int, optional): Type of subtraction for perfusion calculation. 0: simple subtraction; 1: surround subtraction; 2: sinc subtractioin. Defaults to `0`.
 - `SubtrationOrder` (int, optional): Order of subtraction for perfusion calculation. 1: control-label; 0: label-control. Defaults to `1`.
 - `Timeshift` (float, optional): A value between 0 and 1 to shift the labeled image forward or backward; only valid for sinc interpolation. Defaults to `0.5`.
+
+
+
+# dlasl
+
+This function is used to denoise the CBF maps using the [DLASL](https://doi.org/10.1002/jmri.27984) model.
+
+```python
+dlasl_pipeline(root, model_selection, pattern)
+```
+
+The input parameters are as follows:
+
+- `root` (str): The root directory where the dataset is located.
+- `model_selection` (int, optional): Selector for the neural network model. `0` selects a model trained on young healthy adults' PCASL data, `1` selects a model fine-tuned on PASL data of normal controls and Alzheimer's disease groups. Default is `1`.
+- `pattern` (str, optional): Regular expression pattern to match the filenames of CBF images. Default is `.*_CBF\.(nii|nii\.gz)$`. CBF images should be located in the perfusion folders under `derivatives`.
