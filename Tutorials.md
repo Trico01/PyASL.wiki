@@ -32,20 +32,45 @@ Then, we need a JSON file to include some parameters:
 > Please refer to the **JSON Parameters** section below for a detailed description of all possible input parameters.
 ```json
 {
-    "Manufacturer": "Siemens",
-    "ManufacturersModelName": "Prisma",
-    "MagneticFieldStrength": 3.0,
-    "RepetitionTime": 4380,
-    "EchoTime": 20.4,
-    "FlipAngle": 90,
-    "ArterialSpinLabelingType": "pCASL",
-    "PostLabelingDelay": 2000,
-    "LabelingDuration": 1800,
-    "M0Type": "Separate",
-    "MRAcquisitionType": "3D",
-    "BackgroundSuppression": false,
-    "LabelControl": true,
-    "SingleDelay": true
+    "anat": {
+        "Manufacturer": "Siemens",
+        "ManufacturersModelName": "Prisma",
+        "MagneticFieldStrength": 3.0,
+        "RepetitionTime": 4380,
+        "EchoTime": 20.4,
+        "FlipAngle": 90
+    },
+    "M0": {
+        "Manufacturer": "Siemens",
+        "ManufacturersModelName": "Prisma",
+        "MagneticFieldStrength": 3.0,
+        "RepetitionTime": 4380,
+        "EchoTime": 20.4,
+        "FlipAngle": 90
+    },
+    "ASL": {
+        "Manufacturer": "Siemens",
+        "ManufacturersModelName": "Prisma",
+        "MagneticFieldStrength": 3.0,
+        "RepetitionTime": 4380,
+        "EchoTime": 20.4,
+        "FlipAngle": 90,
+        "ArterialSpinLabelingType": "pCASL",
+        "PostLabelingDelay": 2000,
+        "LabelingDuration": 1800,
+        "M0Type": "Separate",
+        "MRAcquisitionType": "3D",
+        "BackgroundSuppression": true,
+        "BackgroundSuppressionNumberPulses": 2,
+        "BackgroundSuppressionPulseTime": [
+            1000,
+            1000
+        ],
+        "BackgroundSuppressionEfficiency": 0.93,
+        "InversionEfficiency": 0.85,
+        "LabelControl": true,
+        "SingleDelay": true
+    }
 }
 ```
 ### Conversion
@@ -86,6 +111,7 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 ```
 
 
+
 ## JSON parameters
 
 | Name | Description | Defaults |
@@ -96,9 +122,9 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 | RepetitionTime | Repetition time (ms) | Required |
 | EchoTime | Echo time (ms) | Required |
 | FlipAngle | Flip angle (degree) | Required |
-| ArterialSpinLabelingType | `pCASL` or `PASL` | Required |
-| PostLabelingDelay | A value (ms) for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding PLDs for control/label pairs and 0 for M0 scan | Optional, required when `ArterialSpinLabelingType`=`pCASL` |
-| LabelingDuration | Labeling duration (ms) | Optional, required when `ArterialSpinLabelingType`=`pCASL` |
+| ArterialSpinLabelingType | `pCASL`, `CASL`, or `PASL` | Required |
+| PostLabelingDelay | A value (ms) for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding PLDs for control/label pairs and 0 for M0 scan | Optional, required when `ArterialSpinLabelingType`=`pCASL` or `CASL` |
+| LabelingDuration | Labeling duration (ms) | Optional, required when `ArterialSpinLabelingType`=`pCASL` or `CASL` |
 | TI | Inversion time (ms). A value for single-delay data when `M0Type` is not `Included`; Otherwise should be a vector containing corresponding TIs for control/label pairs and 0 for M0 scan | Optional, required when `ArterialSpinLabelingType`=`PASL` |
 | TI1 | Inverstion time 1 (ms) | Optional, required when `ArterialSpinLabelingType`=`PASL` |
 | Looklocker | Flip angle of looklocker acquisition (degree) | Optional, required when using mutli-delay PASL |
@@ -108,7 +134,8 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 | BackgroundSuppression | `True` or `False` | Required |
 | BackgroundSuppressionNumberPulses | Background suppression number of pulses | Optional, required when `BackgroundSuppression`=`True` |
 | BackgroundSuppressionPulseTime | Vector containing timing (ms) of the background suppression pulses | Optional, required when `BackgroundSuppression`=`True` |
-| BackgroundSuppressionEfficiency | Inversion efficiency | Optional, required when `BackgroundSuppression`=`True` |
+| BackgroundSuppressionEfficiency | Background suppression efficiency | Optional, required when `BackgroundSuppression`=`True` |
+| InversionEfficiency | Inversion efficiency | Required |
 | LabelControl | `True` for label-control pair in ASL image, `False` for control-label pair in ASL image | Required |
 | SingleDelay | `True` for single-delay data, `False` for multi-delay data | Required |
 
@@ -132,7 +159,6 @@ The input parameters are as follows:
 - `flag_t1` (bool): Flag indicates whether to apply multi-atlas analysis.
 - `t1_tissue` (float): T1 relaxation time of the tissue.
 - `t1_blood` (float): T1 relaxation time of the blood.
-- `labl_eff` (float): Labeling efficiency.
 - `part_coef` (float): Partition coefficient.
 
 
@@ -147,8 +173,6 @@ asltbx_pipeline(
     smooth_fwhm,
     QuantFlag,
     M0wmcsf,
-    TE,
-    labeff,
     MaskFlag,
     MeanFlag,
     BOLDFlag,
@@ -159,14 +183,12 @@ asltbx_pipeline(
 )
 ```
 
-This function can calculate CBF maps from single-delay pCASL, CASL, and PASL data. The input parameters are as follows:
+This function can calculate CBF maps from single-delay pCASL, CASL, and PASL data. All processed images are stored in `derivatives` folder under `root`. The input parameters are as follows:
 
 - `root` (str): The root directory of the dataset.
 - `smooth_fwhm` (list of int, optional): The full-width half-maximum (FWHM) smoothing parameters for the smoothing step. Defaults to `[6, 6, 6]`.
 - `QuantFlag` (int, optional): Flag for quantification using a unique M0 value. 0 means using M0 map for quantification. 1 means using mean CSF M0 value. 2 means using mean WM M0 value. Defaults to `1`.
 - `M0wmcsf` (optional): Mean M0 value in WM or CSF. Must be provided when using unique M0 value for quantification. Defaults to `None`.
-- `TE` (optional): Echo time. Must be provided when using unique M0 value for quantification. Defaults to `None`.
-- `labeff` (optional): Label efficiency. If not provided, defaults to 0.95 (PASL), 0.68 (CASL), 0.82 (pCASL).
 - `MaskFlag` (bool, optional): Flag indicating whether perfusion images will be masked or not. Defaults to `True`.
 - `MeanFlag` (bool, optional): Flag to compute mean images. Defaults to `True`.
 - `BOLDFlag` (bool, optional): Flag to extract pseudo BOLD images. Defaults to `False`.
@@ -185,7 +207,7 @@ This function is used to denoise the CBF maps using the [DLASL](https://doi.org/
 dlasl_pipeline(root, model_selection, pattern)
 ```
 
-To use this function, you must have CBF maps (3D or 4D, names matching the `pattern` string) and c1-c3 segmentation images (names containing `c1`, `c2`, or `c3`). They should be located in the perf and anat folders under `derivatives`. 
+To use this function, you must have CBF maps (3D or 4D, names matching the `pattern` string) and c1-c3 segmentation images (names containing `c1`, `c2`, or `c3`). They should be located in the perf and anat folders under `derivatives`. This function requires tensorflow version 2.0.0-2.14.0, can be run with only CPU resource. The denoised CBF images are saved in the same directory as the original files, prefixed with `denoised_`.
 
 The input parameters are as follows:
 
@@ -193,3 +215,38 @@ The input parameters are as follows:
 - `model_selection` (int, optional): Selector for the neural network model. `0` selects a model trained on young healthy adults' PCASL data, `1` selects a model fine-tuned on PASL data of normal controls and Alzheimer's disease groups. Default is `1`.
 - `pattern` (str, optional): Regular expression pattern to match the filenames of CBF images. Default is `.*_CBF\.(nii|nii\.gz)$`.
 
+
+
+# oxford_asl
+
+After loading the dataset, run this code to process the ASL images using [Oxford_ASL](https://asl-docs.readthedocs.io/en/latest/oxford_asl.html):
+
+```python
+run_oxford_asl(
+    root,
+    useStructural,
+    useCalibration,
+    cmethod,
+    wp,
+    mc,
+    bat,
+    t1,
+    t1b,
+    sliceband,
+)
+```
+
+This function can calculate CBF maps with optional structural image registration and optional M0 image calibration. Output folders are stored in each session under `derivatives`.
+
+The input parameters are as follows:
+
+- `root` (str): The root directory where the dataset is located.
+- `useStructural` (bool, optional): If `True`, uses structural images for processing. Default is `False`.
+- `useCalibration` (bool, optional): If `True`, includes calibration in the processing steps. Default is `False`.
+- `cmethod` (str, optional): Calibration method, either `"voxel"` or `"single"`. Default is `"voxel"`.
+- `wp` (bool, optional): If `True`, do analysis in 'White Paper Mode'. Default is `False`.
+- `mc` (bool, optional): If `True`, applies motion correction. Default is `False`.
+- `bat` (str, optional): Bolus arrival time.
+- `t1` (str, optional): T1 value of tissue.
+- `t1b` (str, optional): T1 value of arterial blood.
+- `sliceband` (str, optional): Number of slices per band in a multi-band acquisition.
