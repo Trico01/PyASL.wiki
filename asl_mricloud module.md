@@ -3,7 +3,7 @@
 Executes the complete ASL MRI processing pipeline, including data rescaling, motion correction, difference map calculation, M0 calculation, and CBF estimation. The pipeline handles both single delay and multidelay ASL data.
 
 ```python
-asl_pipeline(root, flag_t1, t1_tissue, t1_blood, labl_eff, part_coef)
+asl_pipeline(root, flag_t1, t1_tissue, t1_blood, part_coef)
 ```
 
 **Parameters:**
@@ -12,12 +12,11 @@ asl_pipeline(root, flag_t1, t1_tissue, t1_blood, labl_eff, part_coef)
 - `flag_t1` (bool): Flag indicates whether to apply multi-atlas analysis.
 - `t1_tissue` (float): T1 relaxation time of the tissue.
 - `t1_blood` (float): T1 relaxation time of the blood.
-- `labl_eff` (float): Labeling efficiency.
 - `part_coef` (float): Partition coefficient.
 
 **Outputs:**
 
-Creates a `derivatives` directory under `root` and store all generated files, such as CBF and ATT images.
+Store all generated files under the `derivatives` directory, such as CBF and ATT images.
 
 
 
