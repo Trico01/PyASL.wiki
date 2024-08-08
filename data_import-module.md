@@ -109,29 +109,6 @@ A `data_description.json` file under `root` to store some basic information abou
 
 
 
-## read_data_description
-
-Reads the data description file from the specified root directory. This function ensures that the necessary data description is available for further processing steps.
-
-```python
-read_data_description(root)
-```
-
-**Parameters:**
-
-- `root` (str): The root directory of the dataset.
-
-**Returns:**
-
-- `data_descrip` (dict): A dictionary containing the data description read from the `data_description.json` file.
-
-**Raises:**
-
-- `ValueError`: If the `data_description.json` file is not found in the specified root directory.
-- `ValueError`: If the `data_description.json` file cannot be decoded due to JSON formatting issues.
-
-
-
 ## create_derivatives_folders
 
 Creates the derivatives folders for the ASL MRI dataset based on the provided data description.
