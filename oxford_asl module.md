@@ -25,10 +25,10 @@ run_oxford_asl(
 - `cmethod` (str, optional): Calibration method, either `"voxel"` or `"single"`. Default is `"voxel"`.
 - `wp` (bool, optional): If `True`, do analysis in 'White Paper Mode'. Default is `False`.
 - `mc` (bool, optional): If `True`, applies motion correction. Default is `False`.
-- `bat` (str, optional): Bolus arrival time.
-- `t1` (str, optional): T1 value of tissue.
-- `t1b` (str, optional): T1 value of arterial blood.
-- `sliceband` (str, optional): Number of slices per band in a multi-band acquisition.
+- `bat` (float, optional): Bolus arrival time (in seconds).
+- `t1` (float, optional): T1 value of tissue (in seconds).
+- `t1b` (float, optional): T1 value of arterial blood (in seconds).
+- `sliceband` (int, optional): Number of slices per band in a multi-band acquisition.
 
 **Raises:**
 

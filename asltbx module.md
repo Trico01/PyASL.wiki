@@ -6,6 +6,7 @@ Executes a complete ASL processing pipeline, including steps such as reading dat
 asltbx_pipeline(
     root: str,
     smooth_fwhm=[6, 6, 6],
+    mask_thres=0.1,
     QuantFlag=1,
     M0wmcsf=None,
     MaskFlag=True,
@@ -22,6 +23,7 @@ asltbx_pipeline(
 
 - `root` (str): The root directory of the dataset.
 - `smooth_fwhm` (list of int, optional): The full-width half-maximum (FWHM) smoothing parameters for the smoothing step. Defaults to `[6, 6, 6]`.
+- `mask_thres` (float, optional): The coefficient for thresholding to calculate the brain mask.
 - `QuantFlag` (int, optional): Flag for quantification using a unique M0 value. 0 means using M0 map for quantification. 1 means using mean CSF M0 value. 2 means using mean WM M0 value. Defaults to `1`.
 - `M0wmcsf` (optional): Mean M0 value in WM or CSF. Must be provided when using unique M0 value for quantification. Defaults to `None`.
 - `MaskFlag` (bool, optional): Flag indicating whether perfusion images will be masked or not. Defaults to `True`.
@@ -57,12 +59,12 @@ Orientation-reset image will be stored in `target_path`.
 
 
 
-## reset_orientation
+## asltbx_reset_orientation
 
 Resets the orientation of ASL, M0, and anatomical images based on the provided data description dictionary.
 
 ```python
-reset_orientation(data_descrip: dict)
+asltbx_reset_orientation(data_descrip: dict)
 ```
 
 **Parameters:**
@@ -75,12 +77,12 @@ reset_orientation(data_descrip: dict)
 
 
 
-## realign
+## asltbx_realign
 
 Realigns ASL data based on the provided data description dictionary.
 
 ```python
-realign(data_descrip: dict)
+asltbx_realign(data_descrip: dict)
 ```
 
 **Parameters:**
@@ -93,12 +95,12 @@ Saves realigned files `r<asl_file>.nii` and mean image `mean_<asl_file>.nii` to 
 
 
 
-## coregister
+## asltbx_coregister
 
 Coregisters ASL, mean ASL, and M0 images to anatomical images based on the provided data description dictionary.
 
 ```python
-coregister(data_descrip: dict)
+asltbx_coregister(data_descrip: dict)
 ```
 
 **Parameters:**
@@ -111,12 +113,12 @@ Saves the coregistered ASL (with prefix `rr`), mean ASL (with prefix `rmean`), a
 
 
 
-## smooth
+## asltbx_smooth
 
 Applies smoothing to ASL, mean ASL, and M0 images based on the provided data description dictionary and specified full-width half-maximum (FWHM) parameters.
 
 ```python
-smooth(data_descrip: dict, fwhm: list)
+asltbx_smooth(data_descrip: dict, fwhm: list)
 ```
 
 **Parameters:**
@@ -130,17 +132,18 @@ Saves the smoothed ASL (with prefix `srr`), mean ASL (with prefix `srmean`), and
 
 
 
-## create_mask
+## asltbx_create_mask
 
 Creates a mask for ASL images based on a threshold of the mean ASL image.
 
 ```python
-create_mask(data_descrip: dict)
+asltbx_create_mask(data_descrip: dict, thres: float)
 ```
 
 **Parameters:**
 
 - `data_descrip` (dict): A dictionary containing information about the images, including their paths and types.
+- `thres` (float): The coefficient for thresholding to calculate the brain mask.
 
 **Outputs:**
 
@@ -148,12 +151,12 @@ Creates a binary mask image for each ASL file and saves it to the `derivatives` 
 
 
 
-## sinc_interpVec
+## asltbx_sinc_interpVec
 
 Performs sinc interpolation on a given 2D array along the specified interpolation points.
 
 ```python
-sinc_interpVec(x: np.ndarray, u: float)
+asltbx_sinc_interpVec(x: np.ndarray, u: float)
 ```
 
 **Parameters:**
@@ -167,17 +170,15 @@ sinc_interpVec(x: np.ndarray, u: float)
 
 
 
-## perf_subtract
+## asltbx_perf_subtract
 
 Performs perfusion subtraction on ASL images and calculates various quantitative maps based on the provided parameters.
 
 ```python
-perf_subtract(
+asltbx_perf_subtract(
     data_descrip: dict,
     QuantFlag: int,
     M0wmcsf: float,
-    TE: float,
-    labeff: float,
     MaskFlag: bool,
     MeanFlag: bool,
     BOLDFlag: bool,

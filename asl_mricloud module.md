@@ -1,9 +1,9 @@
-## asl_pipeline
+## mricloud_pipeline
 
 Executes the complete ASL MRI processing pipeline, including data rescaling, motion correction, difference map calculation, M0 calculation, and CBF estimation. The pipeline handles both single delay and multidelay ASL data.
 
 ```python
-asl_pipeline(root, flag_t1, t1_tissue, t1_blood, part_coef)
+mricloud_pipeline(root, flag_t1, t1_tissue, t1_blood, part_coef)
 ```
 
 **Parameters:**
@@ -39,12 +39,12 @@ Saves the rescaled MRI image to the specified `target_path`.
 
 
 
-## asl_rescale
+## mricloud_rescale
 
 Rescales ASL and M0 images specified in the data description and saves the rescaled images to the derivatives folder.
 
 ```python
-asl_rescale(data_descrip)
+mricloud_rescale(data_descrip)
 ```
 
 **Parameters:**
@@ -57,12 +57,12 @@ Rescaled ASL and M0 images are saved in the derivatives folder corresponding to 
 
 
 
-## asl_realign
+## mricloud_realign
 
 Realigns ASL data using SPM. This function adjusts the ASL images to correct for motion by realigning them to the first time point.
 
 ```python
-asl_realign(data_descrip)
+mricloud_realign(data_descrip)
 ```
 
 **Parameters:**
@@ -75,12 +75,12 @@ The realigned ASL images (with prefix "r") are saved in the derivatives folder c
 
 
 
-## asl_calculate_diffmap
+## mricloud_calculate_diffmap
 
 Calculates the difference volume (control - label) for ASL data. This function averages control and label volumes, then computes the difference, and saves the resulting images.
 
 ```python
-asl_calculate_diffmap(data_descrip)
+mricloud_calculate_diffmap(data_descrip)
 ```
 
 **Parameters:**
@@ -97,12 +97,12 @@ Saves the following 3D images in the derivatives folder corresponding to their o
 
 
 
-## asl_coreg
+## img_coreg
 
 Coregisters the source image to the target image using SPM.
 
 ```python
-asl_coreg(target, source)
+img_coreg(target, source)
 ```
 
 **Parameters:**
@@ -137,19 +137,18 @@ inbrain(imgvol, thre, ero_lyr, dlt_lyr)
 
 
 
-## asl_getBrainMask
+## mricloud_getBrainMask
 
-Generates a brain mask for ASL images using tissue probability maps and optionally incorporates a realignment mask. This function handles both small and large field-of-view datasets and provides calculated and display brain masks.
+Generates a brain mask for ASL images using tissue probability maps. This function handles both small and large field-of-view datasets and provides calculated and display brain masks.
 
 ```python
-asl_getBrainMask(imgtpm, imgfile, flag_addrealignmsk)
+mricloud_getBrainMask(imgtpm, imgfile)
 ```
 
 **Parameters:**
 
 - `imgtpm` (str): Path to the tissue probability map file.
 - `imgfile` (str): Path to the ASL image file.
-- `flag_addrealignmsk` (bool): Flag indicating whether to include the realignment mask in the brain mask calculation.
 
 **Returns:**
 
@@ -180,12 +179,12 @@ bgs_factor(mz0, t1_tissue, flip, timing, inv_eff)
 
 
 
-## asl_calculate_M0
+## mricloud_calculate_M0
 
 Calculates the M0 map for ASL data, handling different M0 types and field of view sizes. This function creates M0 maps and brain masks and saves them in the appropriate directories.
 
 ```python
-asl_calculate_M0(data_descrip, t1_tissue)
+mricloud_calculate_M0(data_descrip, t1_tissue)
 ```
 
 **Parameters:**
@@ -203,12 +202,12 @@ Saves the following files in the derivatives `perf` subdirectory:
 
 
 
-## asl_calculate_CBF
+## mricloud_calculate_CBF
 
 Calculates the Cerebral Blood Flow (CBF) map from ASL difference images, M0 maps, and brain masks. This function supports both pCASL and PASL acquisition types and saves the absolute and relative CBF maps.
 
 ```python
-asl_calculate_CBF(data_descrip, t1_blood, labl_eff, part_coef)
+mricloud_calculate_CBF(data_descrip, t1_blood, labl_eff, part_coef)
 ```
 
 **Parameters:**
@@ -227,12 +226,12 @@ Saves the following files in the derivatives `perf` subdirectory:
 
 
 
-## asl_func_recover
+## mricloud_func_recover
 
 Computes the longitudinal magnetization recovery for ASL data using either the Look-Locker T1 recovery model or the multi-delay T1 recovery model.
 
 ```python
-asl_func_recover(m0, t1, tp, flip_angle=None, m_init=None)
+mricloud_func_recover(m0, t1, tp, flip_angle=None, m_init=None)
 ```
 
 **Parameters:**
@@ -249,12 +248,12 @@ asl_func_recover(m0, t1, tp, flip_angle=None, m_init=None)
 
 
 
-## asl_multidelay_calculate_M0
+## mricloud_multidelay_calculate_M0
 
 Calculates the M0 map for multi-delay ASL data, handling different M0 types and field of view sizes. This function creates M0 maps and brain masks and saves them in the appropriate directories.
 
 ```python
-asl_multidelay_calculate_M0(data_descrip)
+mricloud_multidelay_calculate_M0(data_descrip)
 ```
 
 **Parameters:**
@@ -271,12 +270,12 @@ Saves the following files in the derivatives `perf` subdirectory:
 
 
 
-## asl_func_gkm_pcasl_multidelay
+## mricloud_func_gkm_pcasl_multidelay
 
 Calculates the generalized kinetic model for multi-delay pCASL data. This function computes the expected ASL signal for a given cerebral blood flow (CBF) and arterial transit time (ATT) across multiple post-labeling delays (PLDs).
 
 ```python
-asl_func_gkm_pcasl_multidelay(cbf, att, casl_dur, plds, paras)
+mricloud_func_gkm_pcasl_multidelay(cbf, att, casl_dur, plds, paras)
 ```
 
 **Parameters:**
@@ -296,12 +295,12 @@ asl_func_gkm_pcasl_multidelay(cbf, att, casl_dur, plds, paras)
 
 
 
-## asl_func_gkm_pasl_looklocker
+## mricloud_func_gkm_pasl_looklocker
 
 Calculates the generalized kinetic model for PASL data using the Look-Locker acquisition method. This function computes the expected ASL signal for a given cerebral blood flow (CBF) and arterial transit time (ATT) across multiple inversion times (TIs).
 
 ```python
-asl_func_gkm_pasl_looklocker(cbf, att, pasl_dur, tis, flip_angle, paras)
+mricloud_func_gkm_pasl_looklocker(cbf, att, pasl_dur, tis, flip_angle, paras)
 ```
 
 **Parameters:**
@@ -322,12 +321,12 @@ asl_func_gkm_pasl_looklocker(cbf, att, pasl_dur, tis, flip_angle, paras)
 
 
 
-## asl_multidelay_calculate_CBFATT
+## mricloud_multidelay_calculate_CBFATT
 
 Calculates the Cerebral Blood Flow (CBF) and Arterial Transit Time (ATT) maps from multi-delay ASL data. This function supports both pCASL and PASL acquisition types and saves the absolute CBF, relative CBF, and ATT maps.
 
 ```python
-asl_multidelay_calculate_CBFATT(data_descrip, t1_blood, labl_eff, part_coef)
+mricloud_multidelay_calculate_CBFATT(data_descrip, t1_blood, labl_eff, part_coef)
 ```
 
 **Parameters:**
@@ -388,7 +387,7 @@ read_roi_lookup_table(roi_lookup_file: str)
 
 
 
-## asl_skullstrip
+## mricloud_skullstrip
 
 Performs skull stripping on the provided anatomical image using a specified multi-atlas ROI lookup table.
 
@@ -411,12 +410,12 @@ Saves the skull-stripped anatomical image `<asl_file>_brain.nii` under `path_mpr
 
 
 
-## coreg_mpr
+## mricloud_coreg_mpr
 
 Coregisters ASL images with the skull-stripped anatomical images.
 
 ```python
-coreg_mpr(data_descrip: dict)
+mricloud_coreg_mpr(data_descrip: dict)
 ```
 
 **Parameters:**
@@ -448,12 +447,12 @@ read_roi_lists_info(roi_stats_file: str, roitypes: list)
 
 
 
-## asl_t1roi_CBFaverage
+## mricloud_t1roi_CBFaverage
 
 Computes and writes the average CBF for different ROI segments based on T1 anatomical images.
 
 ```python
-asl_t1roi_CBFaverage(data_descrip: dict)
+mricloud_t1roi_CBFaverage(data_descrip: dict)
 ```
 
 **Parameters:**

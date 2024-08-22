@@ -43,7 +43,7 @@ dlasl_resample(v: nibabel.Nifti1Image, data: np.ndarray)
 
 
 
-## get_subj_c123
+## dlasl_get_subj_c123
 
 Loads white matter, gray matter, and cerebrospinal fluid segmentation images from a specified directory, combining them into a single mask.
 

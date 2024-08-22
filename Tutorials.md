@@ -146,7 +146,7 @@ load_data("path-to-your-dataset/ExampleStudy", None, convert=False)
 After loading the dataset, run this code to process the ASL images using [ASL_MRICloud](https://doi.org/10.1002/nbm.4051):
 
 ```python
-asl_mricloud_pipeline(root, flag_t1, t1_tissue, t1_blood, part_coef)
+mricloud_pipeline(root, flag_t1, t1_tissue, t1_blood, part_coef)
 ```
 
 This function can calculate CBF (and ATT) maps from single- or multi-delay, pCASL or PASL data. If T1-MultiAtlas result is provided, it can coregister CBF (and ATT) maps to T1-anatomical image, and apply brain parcellation to calculate ROI CBF. All processed images are stored in `derivatives` folder under `root`. 
@@ -171,6 +171,7 @@ After loading the dataset, run this code to process the ASL images using [ASL_tb
 asltbx_pipeline(
     root,
     smooth_fwhm,
+    mask_thres,
     QuantFlag,
     M0wmcsf,
     MaskFlag,
@@ -187,6 +188,7 @@ This function can calculate CBF maps from single-delay pCASL, CASL, and PASL dat
 
 - `root` (str): The root directory of the dataset.
 - `smooth_fwhm` (list of int, optional): The full-width half-maximum (FWHM) smoothing parameters for the smoothing step. Defaults to `[6, 6, 6]`.
+- `mask_thres` (float, optional): The coefficient for thresholding to calculate the brain mask.
 - `QuantFlag` (int, optional): Flag for quantification using a unique M0 value. 0 means using M0 map for quantification. 1 means using mean CSF M0 value. 2 means using mean WM M0 value. Defaults to `1`.
 - `M0wmcsf` (optional): Mean M0 value in WM or CSF. Must be provided when using unique M0 value for quantification. Defaults to `None`.
 - `MaskFlag` (bool, optional): Flag indicating whether perfusion images will be masked or not. Defaults to `True`.
@@ -207,7 +209,7 @@ This function is used to denoise the CBF maps using the [DLASL](https://doi.org/
 dlasl_pipeline(root, model_selection, pattern)
 ```
 
-To use this function, you must have CBF maps (3D or 4D, names matching the `pattern` string) and c1-c3 segmentation images (names containing `c1`, `c2`, or `c3`). They should be located in the perf and anat folders under `derivatives`. This function requires tensorflow version 2.0.0-2.14.0, can be run with only CPU resource. The denoised CBF images are saved in the same directory as the original files, prefixed with `denoised_`.
+To use this function, you must have CBF maps (3D or 4D, names matching the `pattern` string) and c1-c3 segmentation images (names containing `c1`, `c2`, or `c3`). They should be located in the perf folders under `derivatives`. This function requires tensorflow version 2.0.0-2.14.0, can be run with only CPU resource. The denoised CBF images are saved in the same directory as the original files, prefixed with `denoised_`.
 
 The input parameters are as follows:
 
