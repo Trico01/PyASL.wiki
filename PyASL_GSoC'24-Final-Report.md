@@ -24,7 +24,7 @@ Once the dataset is prepared, the `load_data` function can be used to convert th
 
 For more detailed usage instructions, please refer to the [tutorials](https://github.com/Trico01/pyasl/wiki/Tutorials).
 
-<img src="C:\Users\think\AppData\Roaming\Typora\typora-user-images\image-20240823154657915.png" alt="image-20240823154657915" style="zoom:40%;" />
+<img src="https://github.com/Trico01/pyasl/blob/main/docs/report_image1.png" style="zoom:30%;" />
 
 ### Implemented algorithms
 
