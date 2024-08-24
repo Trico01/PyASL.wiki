@@ -24,7 +24,7 @@ Once the dataset is prepared, the `load_data` function can be used to convert th
 
 For more detailed usage instructions, please refer to the [tutorials](https://github.com/Trico01/pyasl/wiki/Tutorials).
 
-<img src="https://github.com/Trico01/pyasl/blob/main/docs/report_image1.png" style="zoom:20%;" />
+<img src="https://github.com/Trico01/pyasl/blob/main/docs/report_image1.png" style="zoom:10%;" />
 
 ### Implemented algorithms
 
