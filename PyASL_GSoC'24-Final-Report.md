@@ -106,5 +106,7 @@ Comprehensive documentation has been developed to support the use of the PyASL l
 
 The use of ASL in research and clinical applications has been limited by the lack of standardized tools, but ongoing open-source efforts hold the potential to address this challenge. I am looking forward to any positive impact my project would have on facilitating this technique.
 
+I think my project was about more than just translating tools to Python; it required understanding the ASL processing pipeline and learning various MRI processing tools. Although I had some background in MRI research, I was initially unfamiliar with perfusion MRI, which led me to spending a lot of time reading papers and understanding the code. This effort gave me a much better grasp of ASL techniques.
+
 Finally, I would like to express my gratitude to the OSIPI community for providing this opportunity. Special thanks to my mentors, Maria Mora and Zhiliang Wei, for their incredible support and patience throughout the project. I’m also grateful to Siddharth for his help with code testing.
 
