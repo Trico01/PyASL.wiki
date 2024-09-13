@@ -1,6 +1,6 @@
 ## preclinical_multiTE_pipeline
 
-Executes a complete pipeline for multi-TE preclinical ASL data processing. This function calculates CBF based on T1 relaxation differences between selective and global images.
+Calculates CBF with multi-TE preclinical ASL data. This function calculates CBF based on T1 relaxation differences between selective and global images.
 
 ```python
 preclinical_multiTE_pipeline(
