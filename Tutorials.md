@@ -259,7 +259,7 @@ The input parameters are as follows:
 
 ### Single-TE
 
-This function executes a complete pipeline for single-TE preclinical ASL data processing.[^1][^2]
+This function executes a complete pipeline for single-TE preclinical ASL data processing ([Hirschler et al. 2018](https://doi.org/10.1002/mrm.26767), [Wei et al. 2022](https://doi.org/10.1002/mrm.29353)).
 
 ```python
 preclinical_singleTE_pipeline(
@@ -287,7 +287,7 @@ The input parameters are as follows:
 
 ### Multi-TE
 
-This function calculates CBF map with multi-TE preclinical ASL data.[^3][^4]
+This function calculates CBF map with multi-TE preclinical ASL data ([Ohene et al. 2019](https://doi.org/10.1016/j.neuroimage.2018.12.026), [Kindler et al. 2022](https://doi.org/10.1177/0271678x211062274)).
 
 ```python
 preclinical_multiTE_pipeline(
@@ -310,10 +310,3 @@ The input parameters are as follows:
 - `TE_list` (list): List of echo times corresponding to `sel_index` and `glo_index`.
 - `mask_array` (np.ndarray, optional): A 2D binary mask array to isolate regions of interest in the calculation. Must match the first two dimensions of `data`.
 - `save_dir` (str, optional): Directory where the calculated CBF map and fitting curves are saved. If not provided, the CBF map is returned without saving.
-
-
-
-[^1]: Hirschler L, Debacker CS, Voiron J, Kohler S, Warnking JM, Barbier EL. Interpulse phase corrections for unbalanced pseudo-continuous arterial spin labeling at high magnetic field. Magn Reson Med 2018; 79: 1314-1324.
-[^2]: Wei Z, Li Y, Hou X, Han Z, Xu J, McMahon MT, Duan W, Liu G, Lu H. Quantitative cerebrovascular reactivity MRI in mice using acetazolamide challenge. Magn Reson Med 2022; 88: 2233–2241.
-[^3]: Ohene Y, Harrison IF, Nahavandi P, Ismail O, Bird EV, Ottersen OP, Nagelhus EA, Thomas DL, Lythgoe MF, Wells JA. Non-invasive MRI of brain clearance pathways using multiple echo time arterial spin labelling: an aquaporin-4 study. NeuroImage 2019; 188: 515-523.
-[^4]: Kindler D, Maschio C, Ni R, Zerbi V, Razansky D, Klohs J. Arterial spin labeling demonstrates preserved regional cerebral blood flow in the P301L mouse model of tauopathy. J Cereb Blood Flow Metab 2022; 42: 686-693.
