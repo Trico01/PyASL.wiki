@@ -252,3 +252,68 @@ The input parameters are as follows:
 - `t1` (str, optional): T1 value of tissue.
 - `t1b` (str, optional): T1 value of arterial blood.
 - `sliceband` (str, optional): Number of slices per band in a multi-band acquisition.
+
+
+
+# Preclinical ASL tools
+
+### Single-TE
+
+This function executes a complete pipeline for single-TE preclinical ASL data processing.[^1][^2]
+
+```python
+preclinical_singleTE_pipeline(
+    root,
+    keyword,
+    control_first,
+    SGap,
+    T1blood,
+    relCBF_vmax,
+    mask_thres,
+)
+```
+
+It takes a BRUKER dataset as input and allows users to select which experiment number to process. The pipeline also includes parameter extraction, motion artifact checking, and automatic masking. Subsequently, it calculates M0 and CBF maps. The result folder locates in the same directory as the dataset, and saves both the NumPy array and figure of the output maps.
+
+The input parameters are as follows:
+
+- `root` (str): The path to the BRUKER dataset.
+- `keyword` (str, optional): Keyword to identify pCASL scans within the dataset. The protocol string in `acqp` file of eligible scans should include `keyword`. Default is `"asl"`.
+- `control_first` (bool, optional): Determines the ordering of control and label images. Default is `True`.
+- `SGap` (int, optional): The delay time between two adjacent EPI acquisitions. Unit is `ms`. Default is `31`.
+- `T1blood` (int, optional): T1 relaxation time of blood. Unit is `ms`. Default is `2800`.
+- `relCBF_vmax` (int, optional): Maximum value for relative CBF in the perfusion map display. Unit is `%`. Default is `10`.
+- `mask_thres` (float, optional): Threshold for brain mask generation. Default is `0.2`. Higher value indicates stricter mask.
+
+### Multi-TE
+
+This function calculates CBF map with multi-TE preclinical ASL data.[^3][^4]
+
+```python
+preclinical_multiTE_pipeline(
+    data,
+    sel_index,
+    glo_index,
+    TE_list,
+    mask_array,
+    save_dir,
+)
+```
+
+It takes a NumPy array representing an ASL image as input and fits it to a T1 relaxation model to calculate the T1 relaxation time. The CBF map is derived from T1 relaxation differences between selective and global images. If `save_dir` is provided, the calculated CBF map and the fitting curves are saved in the specified directory; otherwise, the CBF array is returned without being saved.
+
+The input parameters are as follows:
+
+- `data` (np.ndarray): The 3D image data array with dimensions corresponding to [height, width, number of selective and global images].
+- `sel_index` (list): Indices for selective images in the third dimension of the data array.
+- `glo_index` (list): Indices for global images in the third dimension of the data array.
+- `TE_list` (list): List of echo times corresponding to `sel_index` and `glo_index`.
+- `mask_array` (np.ndarray, optional): A 2D binary mask array to isolate regions of interest in the calculation. Must match the first two dimensions of `data`.
+- `save_dir` (str, optional): Directory where the calculated CBF map and fitting curves are saved. If not provided, the CBF map is returned without saving.
+
+
+
+[^1]: Hirschler L, Debacker CS, Voiron J, Kohler S, Warnking JM, Barbier EL. Interpulse phase corrections for unbalanced pseudo-continuous arterial spin labeling at high magnetic field. Magn Reson Med 2018; 79: 1314-1324.
+[^2]: Wei Z, Li Y, Hou X, Han Z, Xu J, McMahon MT, Duan W, Liu G, Lu H. Quantitative cerebrovascular reactivity MRI in mice using acetazolamide challenge. Magn Reson Med 2022; 88: 2233–2241.
+[^3]: Ohene Y, Harrison IF, Nahavandi P, Ismail O, Bird EV, Ottersen OP, Nagelhus EA, Thomas DL, Lythgoe MF, Wells JA. Non-invasive MRI of brain clearance pathways using multiple echo time arterial spin labelling: an aquaporin-4 study. NeuroImage 2019; 188: 515-523.
+[^4]: Kindler D, Maschio C, Ni R, Zerbi V, Razansky D, Klohs J. Arterial spin labeling demonstrates preserved regional cerebral blood flow in the P301L mouse model of tauopathy. J Cereb Blood Flow Metab 2022; 42: 686-693.
