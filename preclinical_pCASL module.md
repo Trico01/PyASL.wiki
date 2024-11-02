@@ -1,9 +1,9 @@
-## preclinical_singleTE_pipeline
+## preclinical_pCASL_pipeline
 
-Executes a complete pipeline for single-TE preclinical ASL data processing, including data selection, parameter extraction, motion artifact checking, M0 map calculation, and CBF calculation.
+Executes a complete pipeline for single-delay preclinical pCASL data processing, including data selection, parameter extraction, motion artifact checking, M0 map calculation, and CBF calculation.
 
 ```python
-preclinical_singleTE_pipeline(
+preclinical_pCASL_pipeline(
     root: str,
     keyword="asl",
     control_first=True,

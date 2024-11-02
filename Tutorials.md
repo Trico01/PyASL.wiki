@@ -257,12 +257,12 @@ The input parameters are as follows:
 
 # Preclinical ASL tools
 
-### Single-TE
+### pCASL
 
-This function executes a complete pipeline for single-TE preclinical ASL data processing ([Hirschler et al. 2018](https://doi.org/10.1002/mrm.26767), [Wei et al. 2022](https://doi.org/10.1002/mrm.29353)).
+This function executes a complete pipeline for single-delay preclinical pCASL data processing ([Hirschler et al. 2018](https://doi.org/10.1002/mrm.26767), [Wei et al. 2022](https://doi.org/10.1002/mrm.29353)).
 
 ```python
-preclinical_singleTE_pipeline(
+preclinical_pCASL_pipeline(
     root,
     keyword,
     control_first,
@@ -285,16 +285,16 @@ The input parameters are as follows:
 - `relCBF_vmax` (int, optional): Maximum value for relative CBF in the perfusion map display. Unit is `%`. Default is `10`.
 - `mask_thres` (float, optional): Threshold for brain mask generation. Default is `0.2`. Higher value indicates stricter mask.
 
-### Multi-TE
+### Multi-TI PASL
 
-This function calculates CBF map with multi-TE preclinical ASL data ([Ohene et al. 2019](https://doi.org/10.1016/j.neuroimage.2018.12.026), [Kindler et al. 2022](https://doi.org/10.1177/0271678x211062274)).
+This function calculates CBF map with multi-inversion time preclinical PASL data ([Kim 1995](https://doi.org/10.1002/mrm.1910340303), [Kindler et al. 2022](https://doi.org/10.1177/0271678x211062274)).
 
 ```python
-preclinical_multiTE_pipeline(
+preclinical_MTI_PASL_pipeline(
     data,
     sel_index,
     glo_index,
-    TE_list,
+    TI_list,
     mask_array,
     save_dir,
 )
@@ -307,6 +307,6 @@ The input parameters are as follows:
 - `data` (np.ndarray): The 3D image data array with dimensions corresponding to [height, width, number of selective and global images].
 - `sel_index` (list): Indices for selective images in the third dimension of the data array.
 - `glo_index` (list): Indices for global images in the third dimension of the data array.
-- `TE_list` (list): List of echo times corresponding to `sel_index` and `glo_index`.
+- `TI_list` (list): List of inversion times corresponding to `sel_index` and `glo_index`.
 - `mask_array` (np.ndarray, optional): A 2D binary mask array to isolate regions of interest in the calculation. Must match the first two dimensions of `data`.
 - `save_dir` (str, optional): Directory where the calculated CBF map and fitting curves are saved. If not provided, the CBF map is returned without saving.
